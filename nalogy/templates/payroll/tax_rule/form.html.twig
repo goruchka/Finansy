@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tax rule form{% endblock %}
+
+{% block body %}
+<h1>Tax rule</h1>
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+    {{ form_row(form.effectiveFrom) }}
+    {{ form_row(form.effectiveTo) }}
+    {{ form_row(form.type) }}
+
+    <h3>Brackets</h3>
+    <div data-prototype="{{ form_widget(form.taxBrackets.vars.prototype)|e('html_attr') }}">
+        {{ form_widget(form.taxBrackets) }}
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+{{ form_end(form) }}
+{% endblock %}

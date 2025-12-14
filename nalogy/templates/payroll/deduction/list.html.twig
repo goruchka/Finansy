@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Deductions{% endblock %}
+
+{% block body %}
+<h1>Deductions</h1>
+<p><a class="btn btn-primary" href="{{ path('payroll_deduction_new') }}">New Deduction</a></p>
+<table class="table">
+    <thead>
+        <tr><th>ID</th><th>Employee</th><th>Period</th><th>Amount</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.employee ? item.employee.fullName : '' }}</td>
+            <td>{{ item.period ? item.period.startDate|date('Y-m-d') : '' }}</td>
+            <td>{{ item.amount }}</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" href="{{ path('payroll_deduction_edit', {'id': item.id}) }}">Edit</a>
+                <form method="post" action="{{ path('payroll_deduction_delete', {'id': item.id}) }}" style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete-deduction' ~ item.id) }}">
+                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">No deductions</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

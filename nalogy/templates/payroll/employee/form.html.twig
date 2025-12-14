@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employee form{% endblock %}
+
+{% block body %}
+{% set isNew = employee is empty %}
+<h1>{{ isNew ? 'Create employee' : 'Edit employee' }}</h1>
+
+{{ form_start(form) }}
+    {{ form_errors(form) }}
+    <div>
+        {{ form_row(form.fullName) }}
+    </div>
+    <div>
+        {{ form_row(form.iin) }}
+    </div>
+    <div>
+        {{ form_row(form.employmentType) }}
+    </div>
+    <div>
+        {{ form_row(form.bankAccount) }}
+    </div>
+    <div>
+        {{ form_row(form.baseSalary) }}
+    </div>
+    <div style="margin-top:10px">
+        <button type="submit">Save</button>
+        <a href="{{ path('payroll_ui_employee_list') }}">Cancel</a>
+    </div>
+{{ form_end(form) }}
+
+{% endblock %}

@@ -1,0 +1,22 @@
+framework:
+    # Default cache adapter for `cache.app` (use filesystem by default).
+    # To use Redis as the application adapter, set this to `cache.adapter.redis`
+    # and provide `REDIS_URL` in your environment (.env).
+    cache:
+        app: cache.adapter.filesystem
+        # Default Redis provider (used by cache.adapter.redis)
+        default_redis_provider: '%env(REDIS_URL)%'
+        pools:
+            # dedicated pool for payroll tax rule tables
+            payroll.tax_rules:
+                # Use Redis adapter to persist tax rule cache. Requires REDIS_URL in environment.
+                adapter: cache.adapter.redis
+                default_lifetime: 3600 # 1 hour
+
+# To enable Redis for this pool in production, change `adapter` above to `cache.adapter.redis`
+# and set REDIS_URL in your environment, for example in .env:
+# REDIS_URL=redis://localhost:6379
+# You can optionally set a prefix seed here:
+# framework:
+#     cache:
+#         prefix_seed: your_vendor_name/app_name

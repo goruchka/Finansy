@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tax rules{% endblock %}
+
+{% block body %}
+<h1>Tax rules</h1>
+<a href="{{ path('payroll_taxrule_new') }}" class="btn btn-primary">New rule</a>
+<table class="table mt-3">
+    <thead><tr><th>Name</th><th>From</th><th>To</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for r in items %}
+        <tr>
+            <td>{{ r.getName() }}</td>
+            <td>{{ r.getEffectiveFrom().format('Y-m-d') }}</td>
+            <td>{{ r.getEffectiveTo()?getEffectiveTo is defined ? r.getEffectiveTo().format('Y-m-d') : '' }}</td>
+            <td>
+                <a href="{{ path('payroll_taxrule_edit', {id: r.getId()}) }}" class="btn btn-sm btn-secondary">Edit</a>
+                <form method="post" action="{{ path('payroll_taxrule_delete', {id: r.getId()}) }}" style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_taxrule_' ~ r.getId()) }}">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4">No rules</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

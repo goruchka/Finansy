@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Payroll Periods{% endblock %}
+
+{% block body %}
+<h1>Payroll Periods</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in periods %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.startDate ? p.startDate|date('Y-m-d') : '' }}</td>
+            <td>{{ p.endDate ? p.endDate|date('Y-m-d') : '' }}</td>
+            <td>{{ p.status }}</td>
+            <td>
+                {% if p.status == 'draft' %}
+                    <form method="post" action="{{ path('payroll_period_approve', {'id': p.id}) }}" style="display:inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('approve-period' ~ p.id) }}">
+                        <button class="btn btn-sm btn-primary" type="submit">Approve</button>
+                    </form>
+                {% endif %}
+
+                {% if p.status == 'approved' %}
+                    <form method="post" action="{{ path('payroll_period_conduct', {'id': p.id}) }}" style="display:inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('conduct-period' ~ p.id) }}">
+                        <button class="btn btn-sm btn-success" type="submit">Conduct</button>
+                    </form>
+                {% endif %}
+
+                <a class="btn btn-sm btn-secondary" href="#">View</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">No periods yet</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

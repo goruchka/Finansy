@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+controllers:
+    resource: routing.controllers
+
+tax_rule_export:
+    path: /api/tax-rules/export
+    controller: App\Controller\Payroll\Api\TaxRuleApiController::export
+    methods: [GET]
+
+tax_rule_import:
+    path: /api/tax-rules/import
+    controller: App\Controller\Payroll\Api\TaxRuleApiController::import
+    methods: [POST]

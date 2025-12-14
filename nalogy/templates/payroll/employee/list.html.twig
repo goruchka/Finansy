@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employees{% endblock %}
+
+{% block body %}
+<h1>Employees</h1>
+<p><a href="{{ path('payroll_ui_employee_create') }}">Create new employee</a></p>
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr><th>ID</th><th>Full name</th><th>IIN</th><th>Employment</th><th>Bank account</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for e in employees %}
+        <tr>
+            <td>{{ e.getId() }}</td>
+            <td>{{ e.getFullName() }}</td>
+            <td>{{ e.getIin() }}</td>
+            <td>{{ e.getEmploymentType() }}</td>
+            <td>{{ e.getBankAccount() }}</td>
+            <td>
+                <a href="{{ path('payroll_ui_employee_edit', {id: e.getId()}) }}">Edit</a>
+                <form action="{{ path('payroll_ui_employee_delete', {id: e.getId()}) }}" method="post" style="display:inline">
+                    <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">No employees</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
